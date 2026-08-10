@@ -73,16 +73,24 @@ class BST:
 
     def lvl_ord(self, root):
         from collections import deque
-        if not root: return
 
+        res = 0
         q = deque([root])
+        q.append(None)
 
         while q:
             curr = q.popleft()
+            
+            if curr == None:
+                res += 1
+                q.append(None)
+                continue
 
             print(curr.val)
             if curr.left: q.append(curr.left)
             if curr.right: q.append(curr.right)
+
+        return res
 
     def max_depth(self, root):
         if not root: return 0
@@ -108,5 +116,5 @@ if __name__=="__main__":
     #print(bst.search(root, 5))
     #bst.delete(root, 5)
     #bst.inorder(root)
-    #bst.lvl_ord(root)
+    bst.lvl_ord(root)
     print(bst.max_depth(root))
