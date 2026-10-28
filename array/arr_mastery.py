@@ -67,6 +67,91 @@ easy = Basics()
 pr1 = easy.range_sum_query([1, 2, 3, 4], 1, 3)
 print("range sum query problem: ", pr1)
 
-
 pr2 = easy.subarr_sum_eq_k([1, 1, 1], 2)
 print(pr2)
+
+
+
+
+# 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+# ARRAY AND HASHING....
+# 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+def freq_map(nums: list[int]) -> dict[int, int]:
+    freq = {}
+    for i in range(len(nums)):
+        if nums[i] not in freq:
+            freq[nums[i]] = 0
+        freq[nums[i]] += 1
+
+    return freq
+
+
+def two_sum(nums: list[int], target: int) -> list[int]:
+    idx_map = {}
+
+    for i in range(len(nums)):
+        comp = target - nums[i]
+        if comp in idx_map:
+            return [idx_map[comp], i]
+        
+        idx_map[comp] = i
+
+    return [-1, -1]
+
+
+def contains_dublicates(nums: list[int]) -> bool:
+    #return len(nums) != len(set(nums))
+
+    seen = set()
+    for n in nums:
+        if n in seen:
+            return True
+        seen.add(n)
+
+    return False
+
+def valid_anagram(s: str, t: str) -> bool:
+    freq = {}
+
+    for c in s:
+        if c not in freq:
+            freq[c] = 0
+        freq[c] += 1
+
+    freq[c] -= 1
+
+    for c in t:
+        if freq[c] < 0:
+            return False
+
+
+    for values in freq.values:
+        if values > 0: return False
+
+    return True
+
+def grp_anagram(strs: list[str]) -> list[list[str]]:
+    res = {}
+
+    for word in strs:
+        order = [0 for _ in range(26)]
+        for c in word:
+            idx = ord(c) - ord('a')
+            order[idx] += 1
+
+        key = tuple(order)
+        if key not in res:
+            res[key] = []
+
+        res[key].append(word)
+    
+    return list(res.values())
+
+
+
+
+
+
+    
+

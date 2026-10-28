@@ -2,40 +2,27 @@ class Node:
     def __init__(self, data):
         self.data = data
         self.next = None
-# practice whitout any linked list ---
-node1 = Node(1)
-node2 = Node(2)
-node3 = Node(3)
-
-node1.next = node2
-node2.next = node3
-
-print(node1.data, node1.next.data, node2.next.data )
 
 
-# the linked list class for methods.
-class linkedList:
+class LinkedList:
     def __init__(self):
         self.head = None
         self.tail = None
 
-    # FIRST APPROCH WOULD BE LKE THIS!
-    def append(self, data):
-        new_node = Node(data)   # initialize the new_node to Node class with data init.
-        if self.head is None:   # checks - if self.head is None then it will assign the new_node to it.
+    def add_end(self, value):
+        new_node = Node(value)
+        if self.head is None:
             self.head = new_node
             return
+        
+        curr = self.head
+        while curr.next:
+            curr = curr.next
+        curr.next = new_node
 
-        last_node = self.head   # if self.head is not None, it assing the self.head to last_node and iterate over it till None.
-        while last_node.next:   # breaks when last_node means self.head nexts becomes None
-            last_node = last_node.next  # till now it will assign the next points mean next node to last node to keep the race 
-        last_node.next = new_node  # once the break ends then last_node.next points to new_node 
-    # --------------------
 
-
-    # SECOND APPROCH WOULD BE!
-    def appendS(self, data):
-        new_node = Node(data)
+    def add_end_alt(self, value): #this uses self.tail to clear out the extra complexity.
+        new_node = Node(value)
         if self.head is None:
             self.head = new_node
             self.tail = new_node
@@ -43,17 +30,122 @@ class linkedList:
             self.tail.next = new_node
             self.tail = new_node
 
+
+    def insert_first(self, value):
+        new_node = Node(value)
+        if self.head is None:
+            self.head = new_node
+            return
+        
+        new_node.next = self.head
+        self.head = new_node
+
+
+    def insert_pos(self, val, pos):  #0 based numbering.
+        new_node = Node(val)
+        if pos == 0:
+            self.head = new_node
+            return
+
+        curr = self.head
+        for _ in range(pos-1):
+            curr = curr.next
+
+        new_node.next = curr.next
+        curr.next = new_node
+
+    def delete_first(self):
+        if self.head is None:
+            return
+
+        self.head = self.head.next
+        return prev
+
+    def delete_pos(self, pos):
+        if self.head is None:
+            return
+
+        prev = self.head
+
+        for _ in range(pos-1):
+            if not prev.next:
+                return self.head
+
+            prev = prev.next
+
+        if prev.next:
+            prev.next = prev.next.next
+
+        return prev
+
+    
+    def delete_end(self):
+        prev = self.head
+        crr = prev.next
+
+        while crr.next:
+            prev = crr
+            crr = crr.next
+
+        prev.next = None
+
+
+    def delete_val(self, val):
+        if prev.data == val:
+            self.head = self.head.next
+            return
+
+
+        prev = self.head
+        crr = prev.next
+
+
+        while crr.next:
+            if crr.data == val:
+                break
+            prev = crr
+            crr = crr.next
+
+        prev.next = crr.next
+        #crr = None
+
+    def reverse(self):
+        prev = None
+        curr = self.head
+        while curr:
+            next_ = curr.next
+            curr.next = prev
+            prev = curr
+            curr = next_
+
+        self.head = prev
+
+        return prev
+        
     def display(self):
-        current = self.head # its' same as above - we just have to reach the None means node.next, possible via while loop
-        while current:
-            print(current.data, end=" -> ")  # preint the current node data.
-            current = current.next  # and point the curren tnode to it's next node for continueing the loop.
-        print(None)
+        curr = self.head
+        while curr:
+            print(curr.data, end=" -> ")
+            curr = curr.next
+
+        return
 
 
-linked = linkedList()
-linked.appendS(3)
-linked.appendS(4)
-linked.appendS(8)
-linked.display()
+ll = LinkedList()
+ll.add_end(2)
+ll.add_end(3)
+ll.add_end(5)
+ll.insert_first(1)
+ll.insert_pos(4, 3)
+#ll.delete_first()
+#ll.delete_pos(2)
+#ll.delete_end()
+#ll.delete_val(1)
+ll.reverse()
+ll.display()
+
+
+
+    
+
 
