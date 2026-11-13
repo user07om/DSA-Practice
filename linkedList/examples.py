@@ -1,87 +1,52 @@
-class Node:
-    def __init__(self, data):
+"""
+ll = SinglyLinkedList([9, 8, 7, 6])
+print(ll)
+#ll.preappend(2)
+#ll.append(2)
+#ll.insert_at(4, 3)
+ll.insert_at2(1, 0)
+#ll.delete_at(2)
+#ll.delete_at2(3)
+#ll.delete_at2(0)
+#ll.delete_val2(9)
+#ll.delete_val(8)
+print(ll.search(2))
+print(ll)
+
+
+kth_from_end, middle_node, reverse_ll, detect_cycle, start_node_of_cycle.
+"""
+
+from typing import Optional, Iterable
+
+class ListNode:
+    def __init__(self, data: int = 0, next: Optional["ListNode"] = None) -> Optional["ListNode"]:
         self.data = data
-        self.next = None
+        self.next = next
+
+    def __iter__(self):
+        head = selfe
+        while head:
+            yield head.data
+            head = head.next
+
+    def __repr__(self):
+        return f"{self.data}"
 
 
-class LinkedList:
-    def __init__(self):
-        self.head = None
-        self.tail = None
+ll = ListNode(2)
+l2 = ListNode(3)
+l3 = ListNode(4)
 
-    def append_end(self, data):   #FIRST APPROACH
-        new_node = Node(data)
-        if self.head is None:
-            self.head = new_node
-            return
-
-        curr_node = self.head
-        while curr_node.next:
-            curr_node = curr_node.next
-        curr_node.next = new_node
-
-    def append_end_two(self, data): #SECOND APPROACH
-        new_node = Node(data)
-        if self.head is None:
-            self.head = new_node
-            self.tail = new_node
-        else:
-            self.tail.next = new_node
-            self.tail = new_node
-
-    def insert_first(self, data):
-        """
-        insert at first: 
-            1. we assign the new_node to head pointer
-            2. new_node next pointer to head 
-        """
-        new_node = Node(data)
-        if self.head is None:
-            self.head = new_node
-            return
-
-        new_node.next = self.head
-        self.head = new_node
+ll.next = l2
+l2.next = l3
 
 
-    def insert_at_pos(self, idx, data):
-        """
-        1. initialize the new node.
-        2. iterate over the nodes till position.
-        3. ...
-        """
-        new_node = Node(data)
-        if idx == 0:
-            new_node.next = self.head
-            self.head = new_node
-            return
-        
-        temp = self.head
-        for _ in range(idx-1): #if you want to follow numbering indexes then 2 else programing ways 1.
-            temp = temp.next
-        
-        new_node.next = temp.next
-        temp.next = new_node
+def display(node):
+    curr = node
+    while curr:
+        print(curr.data, end=" -> ")
+        curr = curr.next
 
-
-
-
-
-    def display_nodes(self):
-        curr_node = self.head
-        while curr_node:
-            print(curr_node.data, end=" -> ")
-            curr_node = curr_node.next
-
-
-#insert at position
-
-
-
-link_is = LinkedList()
-link_is.append_end_two(1)
-link_is.append_end_two(3)
-link_is.append_end_two(2)
-link_is.insert_first(0)
-link_is.insert_at_pos(0, 4)
-link_is.display_nodes()
+display(ll)
+#PREAPPEND, APPEND, INSERT_AT, DELETE_AT, DELETE_VAL, SEARCH, REVERSE!
