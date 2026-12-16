@@ -1,0 +1,288 @@
+"""
+TREE CHEATSHEET (Python)
+Practice method: read a template, hide it, rewrite it from memory, then run the tests at the bottom.
+Always draw a 3-5 node tree by hand first.
+"""
+from collections import deque
+
+
+# ---------------------------------------------------------------
+# 0. SETUP
+# ---------------------------------------------------------------
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+
+def build_tree(vals):
+    """Build from a LeetCode-style level-order list, e.g. [3, 9, 20, None, None, 15, 7]."""
+    if not vals or vals[0] is None:
+        return None
+    root = TreeNode(vals[0])
+    q = deque([root])
+    i = 1
+    while q and i < len(vals):
+        node = q.popleft()
+        if i < len(vals) and vals[i] is not None:
+            node.left = TreeNode(vals[i])
+            q.append(node.left)
+        i += 1
+        if i < len(vals) and vals[i] is not None:
+            node.right = TreeNode(vals[i])
+            q.append(node.right)
+        i += 1
+    return root
+
+
+# ---------------------------------------------------------------
+# 1. DFS RECURSIVE: the core template
+#    Base case: node is None. Then do work on the node, recurse left and right.
+#    The only difference between the three is WHERE the work happens.
+# ---------------------------------------------------------------
+def preorder(root):  # node, left, right
+    res = []
+
+    def dfs(node):
+        if not node:
+            return
+        res.append(node.val)
+        dfs(node.left)
+        dfs(node.right)
+
+    dfs(root)
+    return res
+
+
+def inorder(root):  # left, node, right  (gives SORTED order on a BST)
+    res = []
+
+    def dfs(node):
+        if not node:
+            return
+        dfs(node.left)
+        res.append(node.val)
+        dfs(node.right)
+
+    dfs(root)
+    return res
+
+
+def postorder(root):  # left, right, node  (children before parent)
+    res = []
+
+    def dfs(node):
+        if not node:
+            return
+        dfs(node.left)
+        dfs(node.right)
+        res.append(node.val)
+
+    dfs(root)
+    return res
+
+
+# ---------------------------------------------------------------
+# 2. "WHAT DOES EACH NODE RETURN TO ITS PARENT?" style
+#    Most easy/medium tree problems are this pattern.
+# ---------------------------------------------------------------
+def max_depth(root):
+    if not root:
+        return 0
+    return 1 + max(max_depth(root.left), max_depth(root.right))
+
+
+def invert_tree(root):
+    if not root:
+        return None
+    root.left, root.right = invert_tree(root.right), invert_tree(root.left)
+    return root
+
+
+def is_same_tree(p, q):
+    if not p and not q:
+        return True
+    if not p or not q or p.val != q.val:
+        return False
+    return is_same_tree(p.left, q.left) and is_same_tree(p.right, q.right)
+
+
+def diameter(root):
+    """Return value to parent = height. Side result = best path through this node."""
+    best = 0
+
+    def height(node):
+        nonlocal best
+        if not node:
+            return 0
+        l = height(node.left)
+        r = height(node.right)
+        best = max(best, l + r)  # path through this node
+        return 1 + max(l, r)  # what the parent gets
+
+    height(root)
+    return best
+
+
+def is_balanced(root):
+    def check(node):  # returns height, or -1 if unbalanced
+        if not node:
+            return 0
+        l = check(node.left)
+        r = check(node.right)
+        if l == -1 or r == -1 or abs(l - r) > 1:
+            return -1
+        return 1 + max(l, r)
+
+    return check(root) != -1
+
+
+# ---------------------------------------------------------------
+# 3. BFS (level order): queue + "process one level at a time"
+#    The `for _ in range(len(q))` line is the whole trick.
+# ---------------------------------------------------------------
+def level_order(root):
+    res = []
+    q = deque([root] if root else [])
+    while q:
+        level = []
+        for _ in range(len(q)):  # freeze the size of the current level
+            node = q.popleft()
+            level.append(node.val)
+            if node.left:
+                q.append(node.left)
+            if node.right:
+                q.append(node.right)
+        res.append(level)
+    return res
+
+
+def right_side_view(root):
+    res = []
+    q = deque([root] if root else [])
+    while q:
+        for _ in range(len(q)):
+            node = q.popleft()
+            if node.left:
+                q.append(node.left)
+            if node.right:
+                q.append(node.right)
+            last = node
+        res.append(last.val)  # last node of each level
+    return res
+
+
+# ---------------------------------------------------------------
+# 4. DFS ITERATIVE (explicit stack)
+# ---------------------------------------------------------------
+def preorder_iter(root):
+    res, stack = [], [root] if root else []
+    while stack:
+        node = stack.pop()
+        res.append(node.val)
+        if node.right:  # push right first so left is popped first
+            stack.append(node.right)
+        if node.left:
+            stack.append(node.left)
+    return res
+
+
+def inorder_iter(root):
+    res, stack, cur = [], [], root
+    while cur or stack:
+        while cur:  # go as far left as possible
+            stack.append(cur)
+            cur = cur.left
+        cur = stack.pop()
+        res.append(cur.val)
+        cur = cur.right  # then move to the right subtree
+    return res
+
+
+# ---------------------------------------------------------------
+# 5. BST: left < node < right
+# ---------------------------------------------------------------
+def bst_search(root, target):
+    while root:
+        if target == root.val:
+            return root
+        root = root.left if target < root.val else root.right
+    return None
+
+
+def bst_insert(root, val):
+    if not root:
+        return TreeNode(val)
+    if val < root.val:
+        root.left = bst_insert(root.left, val)
+    elif val > root.val:
+        root.right = bst_insert(root.right, val)
+    return root
+
+
+def bst_delete(root, key):
+    if not root:
+        return None
+    if key < root.val:
+        root.left = bst_delete(root.left, key)
+    elif key > root.val:
+        root.right = bst_delete(root.right, key)
+    else:
+        # case 1 and 2: zero or one child
+        if not root.left:
+            return root.right
+        if not root.right:
+            return root.left
+        # case 3: two children -> replace with in-order successor (min of right subtree)
+        succ = root.right
+        while succ.left:
+            succ = succ.left
+        root.val = succ.val
+        root.right = bst_delete(root.right, succ.val)
+    return root
+
+
+def is_valid_bst(root, lo=float("-inf"), hi=float("inf")):
+    if not root:
+        return True
+    if not (lo < root.val < hi):
+        return False
+    return is_valid_bst(root.left, lo, root.val) and is_valid_bst(root.right, root.val, hi)
+
+
+# ---------------------------------------------------------------
+# 6. PRACTICE ORDER (easy -> medium)
+#   Max Depth (104) -> Invert Tree (226) -> Same Tree (100) -> Subtree of Another Tree (572)
+#   -> Diameter (543) -> Balanced Tree (110) -> Level Order (102) -> Right Side View (199)
+#   -> Validate BST (98) -> Kth Smallest in BST (230) -> LCA of BST (235)
+#   -> Insert into BST (701) -> Delete Node in BST (450)
+# ---------------------------------------------------------------
+
+
+# ---------------------------------------------------------------
+# TESTS: run `python tree_cheatsheet.py`
+# ---------------------------------------------------------------
+if __name__ == "__main__":
+    t = build_tree([3, 9, 20, None, None, 15, 7])
+    assert preorder(t) == [3, 9, 20, 15, 7]
+    assert inorder(t) == [9, 3, 15, 20, 7]
+    assert postorder(t) == [9, 15, 7, 20, 3]
+    assert preorder_iter(t) == preorder(t)
+    assert inorder_iter(t) == inorder(t)
+    assert level_order(t) == [[3], [9, 20], [15, 7]]
+    assert right_side_view(t) == [3, 20, 7]
+    assert max_depth(t) == 3
+    assert diameter(t) == 3
+    assert is_balanced(t)
+    assert is_same_tree(t, build_tree([3, 9, 20, None, None, 15, 7]))
+    assert level_order(invert_tree(build_tree([1, 2, 3]))) == [[1], [3, 2]]
+
+    b = build_tree([5, 3, 8, 2, 4, 7, 9])
+    assert is_valid_bst(b)
+    assert bst_search(b, 7).val == 7 and bst_search(b, 6) is None
+    b = bst_insert(b, 6)
+    assert inorder(b) == [2, 3, 4, 5, 6, 7, 8, 9]
+    b = bst_delete(b, 5)  # root with two children
+    assert inorder(b) == [2, 3, 4, 6, 7, 8, 9] and is_valid_bst(b)
+    print("All tests passed")

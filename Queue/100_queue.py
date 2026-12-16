@@ -3,7 +3,7 @@ so queue is like of people in line, where the first one in line will be served f
 1. front (remmove the first one fromt he queue) it also know as dequeu()
 2. rear (add the element at the end of the line) it also know as enqueu()
 3. is-empty (return the bool value as)
-4. peak (returns the first one in the queue)
+4. peek (returns the first one in the queue)
 
 """
 
@@ -79,3 +79,20 @@ def problem(s: str) -> str:
     return -1
 
 print(problem("aabbc"))
+
+
+print(" =========================================================================== ")
+from collections import deque
+
+arr = deque()
+arr.append(1)
+arr.append(2)
+x = arr.popleft()
+print(x)
+print(arr)
+
+
+nums = [2, 3, 4]
+print(nums.pop())
+
+

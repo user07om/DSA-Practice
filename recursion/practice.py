@@ -216,40 +216,30 @@ print(isSort(arr, len(arr)))
 # print(arr[0:1] >= arr[1:2])
 
 
+print(" -------------------------------------- ")
 
+def sumDigit(arr):
+    if len(arr) <= 0:
+        return 0
 
+    return arr[0] + sumDigit(arr[1:])
 
+def revStr(word):
+    if len(word) <= 0:
+        return word
+    
+    return revStr(word[1:]) + word[0]
 
+def maxEle(arr):
+    if len(arr) <= 1:
+        return arr[0]
 
+    max_ele = maxEle(arr[1:])
+    if arr[0] > max_ele:
+        return arr[0]
+    else:
+        return max_ele
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+print(revStr("omkar"))
+print(sumDigit([1, 2, 3, 4]))
+print(maxEle([3, 8, 1]))
